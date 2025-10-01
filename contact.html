@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>اتصل بنا - متجرنا الإلكتروني</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/contact.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-logo">
+          <a href="index.html">
+            <i class="fas fa-store"></i>
+            <span>متجرنا</span>
+          </a>
+        </div>
+
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a href="index.html" class="nav-link"
+              ><i class="fas fa-home"></i> الرئيسية</a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="products.html" class="nav-link"
+              ><i class="fas fa-box"></i> المنتجات</a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="cart.html" class="nav-link"
+              ><i class="fas fa-shopping-cart"></i> عربة التسوق
+              <span class="cart-count">0</span></a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="orders.html" class="nav-link"
+              ><i class="fas fa-receipt"></i> طلباتي</a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="add-product.html" class="nav-link"
+              ><i class="fas fa-plus"></i> إضافة منتج</a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="contact.html" class="nav-link active"
+              ><i class="fas fa-phone"></i> اتصل بنا</a
+            >
+          </li>
+          <li class="nav-item" id="auth-section">
+            <a href="login.html" class="nav-link login-btn"
+              ><i class="fas fa-user"></i> تسجيل الدخول</a
+            >
+          </li>
+        </ul>
+
+        <div class="nav-toggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- محتوى صفحة اتصل بنا -->
+    <section class="contact-page">
+      <div class="container">
+        <div class="page-header">
+          <h1 class="page-title">اتصل بنا</h1>
+          <p>نحن هنا لمساعدتك! تواصل معنا بأي طريقة تفضلها</p>
+        </div>
+
+        <div class="contact-layout">
+          <!-- معلومات الاتصال -->
+          <div class="contact-info">
+            <div class="contact-card">
+              <div class="contact-icon">
+                <i class="fas fa-phone"></i>
+              </div>
+              <div class="contact-details">
+                <h3>الهاتف</h3>
+                <p>+966 0541575334</p>
+                <a href="tel:+9660541575334" class="contact-link">اتصل الآن</a>
+              </div>
+            </div>
+
+            <div class="contact-card">
+              <div class="contact-icon">
+                <i class="fas fa-envelope"></i>
+              </div>
+              <div class="contact-details">
+                <h3>البريد الإلكتروني</h3>
+                <p>ezzaldeenalkhowlani@gmail.com</p>
+                <a
+                  href="mailto:ezzaldeenalkhowlani@gmail.com"
+                  class="contact-link"
+                  >ارسل بريد</a
+                >
+              </div>
+            </div>
+
+            <div class="contact-card">
+              <div class="contact-icon">
+                <i class="fab fa-whatsapp"></i>
+              </div>
+              <div class="contact-details">
+                <h3>الواتساب</h3>
+                <p>+966 0541575334</p>
+                <a
+                  href="https://wa.me/9660541575334"
+                  target="_blank"
+                  class="contact-link"
+                  >راسلنا على الواتساب</a
+                >
+              </div>
+            </div>
+
+            <div class="contact-card">
+              <div class="contact-icon">
+                <i class="fas fa-clock"></i>
+              </div>
+              <div class="contact-details">
+                <h3>أوقات العمل</h3>
+                <p>الأحد - الخميس: 9 ص - 6 م</p>
+                <p>الجمعة - السبت: 1 م - 8 م</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- نموذج الاتصال -->
+          <div class="contact-form-section">
+            <div class="form-card">
+              <h2>أرسل رسالة</h2>
+              <p>سنرد عليك في أقرب وقت ممكن</p>
+
+              <form id="contactForm">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="name" class="form-label">الاسم الكامل *</label>
+                    <input
+                      type="text"
+                      id="name"
+                      class="form-control"
+                      required
+                      placeholder="أدخل اسمك الكامل"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="email" class="form-label"
+                      >البريد الإلكتروني *</label
+                    >
+                    <input
+                      type="email"
+                      id="email"
+                      class="form-control"
+                      required
+                      placeholder="أدخل بريدك الإلكتروني"
+                    />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="subject" class="form-label">الموضوع *</label>
+                  <input
+                    type="text"
+                    id="subject"
+                    class="form-control"
+                    required
+                    placeholder="موضوع الرسالة"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="message" class="form-label">الرسالة *</label>
+                  <textarea
+                    id="message"
+                    class="form-control"
+                    rows="6"
+                    required
+                    placeholder="أدخل رسالتك هنا..."
+                  ></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                  <i class="fas fa-paper-plane"></i> إرسال الرسالة
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- قسم الأسئلة الشائعة -->
+        <div class="faq-section">
+          <h2 class="section-title">أسئلة شائعة</h2>
+          <div class="faq-grid">
+            <div class="faq-item">
+              <div class="faq-question">
+                <h3>كم تستغرق مدة التوصيل؟</h3>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  مدة التوصيل تتراوح بين 2-5 أيام عمل حسب الموقع. التوصيل مجاني
+                  للطلبات فوق 200 ريال.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <h3>هل يمكنني إرجاع المنتج؟</h3>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  نعم، يمكنك إرجاع المنتج خلال 14 يوم من استلامه بشروط معينة.
+                  يرجى مراجعة سياسة الإرجاع.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <h3>ما هي طرق الدفع المتاحة؟</h3>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  نقبل الدفع ببطاقات الائتمان، التحويل البنكي، والدفع عند
+                  الاستلام في بعض المناطق.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <h3>كيف أتتبع طلبي؟</h3>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  يمكنك تتبع طلبك من خلال صفحة "طلباتي" في حسابك، وسنرسل لك
+                  رسائل تحديث عبر البريد والرسائل النصية.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>متجرنا</h3>
+            <p>
+              متجر إلكتروني متكامل يقدم أفضل المنتجات بأفضل الأسعار مع خدمة
+              عملاء متميزة.
+            </p>
+          </div>
+          <div class="footer-section">
+            <h4>روابط سريعة</h4>
+            <ul>
+              <li><a href="index.html">الرئيسية</a></li>
+              <li><a href="products.html">المنتجات</a></li>
+              <li><a href="about.html">من نحن</a></li>
+              <li><a href="contact.html">اتصل بنا</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>خدمة العملاء</h4>
+            <ul>
+              <li><a href="#">الشحن والتوصيل</a></li>
+              <li><a href="#">الإرجاع والاستبدال</a></li>
+              <li><a href="#">الأسئلة الشائعة</a></li>
+              <li><a href="#">سياسة الخصوصية</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>تابعنا</h4>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 متجرنا. جميع الحقوق محفوظة.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- زر الواتساب العائم -->
+    <div class="floating-whatsapp">
+      <a
+        href="https://wa.me/9660541575334"
+        target="_blank"
+        class="whatsapp-btn"
+      >
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-tooltip">راسلنا على الواتساب</span>
+      </a>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/contact.js"></script>
+    <!-- زر الواتساب العائم -->
+    <div class="floating-whatsapp">
+      <a
+        href="https://wa.me/9660541575334"
+        target="_blank"
+        class="whatsapp-btn"
+      >
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-tooltip">راسلنا على الواتساب</span>
+        <span class="notification-badge"></span>
+      </a>
+    </div>
+
+    <!-- زر العودة للأعلى -->
+    <div class="floating-top">
+      <a href="#" class="top-btn">
+        <i class="fas fa-chevron-up"></i>
+      </a>
+    </div>
+  </body>
+</html>

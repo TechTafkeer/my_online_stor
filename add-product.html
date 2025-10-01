@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>إضافة منتج جديد - متجرنا الإلكتروني</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/add-product.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-logo">
+          <a href="index.html">
+            <i class="fas fa-store"></i>
+            <span>متجرنا</span>
+          </a>
+        </div>
+
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a href="index.html" class="nav-link"
+              ><i class="fas fa-home"></i> الرئيسية</a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="products.html" class="nav-link"
+              ><i class="fas fa-box"></i> المنتجات</a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="cart.html" class="nav-link"
+              ><i class="fas fa-shopping-cart"></i> عربة التسوق
+              <span class="cart-count">0</span></a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="orders.html" class="nav-link"
+              ><i class="fas fa-receipt"></i> طلباتي</a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="add-product.html" class="nav-link active"
+              ><i class="fas fa-plus"></i> إضافة منتج</a
+            >
+          </li>
+          <li class="nav-item" id="auth-section">
+            <a href="login.html" class="nav-link login-btn"
+              ><i class="fas fa-user"></i> تسجيل الدخول</a
+            >
+          </li>
+        </ul>
+
+        <div class="nav-toggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- محتوى صفحة إضافة المنتج -->
+    <section class="add-product-page">
+      <div class="container">
+        <div class="page-header">
+          <h1 class="page-title">إضافة منتج جديد</h1>
+          <p>أضف منتجاتك الجديدة إلى المتجر بسهولة</p>
+        </div>
+
+        <div class="add-product-form">
+          <form id="productForm">
+            <div class="form-grid">
+              <!-- المعلومات الأساسية -->
+              <div class="form-section">
+                <h3>المعلومات الأساسية</h3>
+
+                <div class="form-group">
+                  <label for="productName" class="form-label"
+                    >اسم المنتج *</label
+                  >
+                  <input
+                    type="text"
+                    id="productName"
+                    class="form-control"
+                    required
+                    placeholder="أدخل اسم المنتج"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="productPrice" class="form-label"
+                    >السعر (ر.س) *</label
+                  >
+                  <input
+                    type="number"
+                    id="productPrice"
+                    class="form-control"
+                    required
+                    min="1"
+                    step="0.01"
+                    placeholder="0.00"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="productCategory" class="form-label"
+                    >الفئة *</label
+                  >
+                  <select id="productCategory" class="form-control" required>
+                    <option value="">اختر الفئة</option>
+                    <option value="إلكترونيات">إلكترونيات</option>
+                    <option value="أزياء">أزياء</option>
+                    <option value="منزلية">منزلية</option>
+                    <option value="رياضية">رياضية</option>
+                    <option value="كتب">كتب</option>
+                    <option value="أخرى">أخرى</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- الوصف والصور -->
+              <div class="form-section">
+                <h3>الوصف والصور</h3>
+
+                <div class="form-group">
+                  <label for="productDescription" class="form-label"
+                    >وصف المنتج *</label
+                  >
+                  <textarea
+                    id="productDescription"
+                    class="form-control"
+                    rows="4"
+                    required
+                    placeholder="أدخل وصفاً مفصلاً للمنتج"
+                  ></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label for="productImage" class="form-label"
+                    >صورة المنتج</label
+                  >
+                  <div class="image-upload">
+                    <div class="upload-placeholder" id="uploadPlaceholder">
+                      <i class="fas fa-cloud-upload-alt"></i>
+                      <p>انقر لرفع صورة المنتج</p>
+                      <span>PNG, JPG, GIF - الحد الأقصى 5MB</span>
+                    </div>
+                    <input
+                      type="file"
+                      id="productImage"
+                      accept="image/*"
+                      class="file-input"
+                      onchange="previewImage(this)"
+                    />
+                    <div
+                      class="image-preview"
+                      id="imagePreview"
+                      style="display: none"
+                    >
+                      <img id="previewImg" />
+                      <button
+                        type="button"
+                        class="remove-image"
+                        onclick="removeImage()"
+                      >
+                        <i class="fas fa-times"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="productIcon" class="form-label"
+                    >أيقونة المنتج *</label
+                  >
+                  <div class="icon-selector">
+                    <div class="icon-options">
+                      <div
+                        class="icon-option"
+                        data-icon="📱"
+                        onclick="selectIcon('📱')"
+                      >
+                        <span>📱</span>
+                      </div>
+                      <div
+                        class="icon-option"
+                        data-icon="🎧"
+                        onclick="selectIcon('🎧')"
+                      >
+                        <span>🎧</span>
+                      </div>
+                      <div
+                        class="icon-option"
+                        data-icon="⌚"
+                        onclick="selectIcon('⌚')"
+                      >
+                        <span>⌚</span>
+                      </div>
+                      <div
+                        class="icon-option"
+                        data-icon="💻"
+                        onclick="selectIcon('💻')"
+                      >
+                        <span>💻</span>
+                      </div>
+                      <div
+                        class="icon-option"
+                        data-icon="🖥️"
+                        onclick="selectIcon('🖥️')"
+                      >
+                        <span>🖥️</span>
+                      </div>
+                      <div
+                        class="icon-option"
+                        data-icon="🎮"
+                        onclick="selectIcon('🎮')"
+                      >
+                        <span>🎮</span>
+                      </div>
+                      <div
+                        class="icon-option"
+                        data-icon="👕"
+                        onclick="selectIcon('👕')"
+                      >
+                        <span>👕</span>
+                      </div>
+                      <div
+                        class="icon-option"
+                        data-icon="👖"
+                        onclick="selectIcon('👖')"
+                      >
+                        <span>👖</span>
+                      </div>
+                      <div
+                        class="icon-option"
+                        data-icon="👟"
+                        onclick="selectIcon('👟')"
+                      >
+                        <span>👟</span>
+                      </div>
+                      <div
+                        class="icon-option"
+                        data-icon="🛍️"
+                        onclick="selectIcon('🛍️')"
+                      >
+                        <span>🛍️</span>
+                      </div>
+                    </div>
+                    <input type="hidden" id="productIcon" required />
+                    <div class="selected-icon" id="selectedIcon">
+                      <span>لم يتم اختيار أيقونة</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- إعدادات إضافية -->
+              <div class="form-section">
+                <h3>إعدادات إضافية</h3>
+
+                <div class="form-group">
+                  <label for="productStock" class="form-label"
+                    >الكمية المتاحة *</label
+                  >
+                  <input
+                    type="number"
+                    id="productStock"
+                    class="form-control"
+                    required
+                    min="0"
+                    value="1"
+                    placeholder="0"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="productSku" class="form-label">رقم SKU</label>
+                  <input
+                    type="text"
+                    id="productSku"
+                    class="form-control"
+                    placeholder="رقم التعريف الخاص بالمنتج"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">خيارات المنتج</label>
+                  <div class="checkbox-group">
+                    <label class="checkbox-label">
+                      <input type="checkbox" id="featuredProduct" />
+                      <span class="checkmark"></span>
+                      منتج مميز
+                    </label>
+                    <label class="checkbox-label">
+                      <input type="checkbox" id="inStock" checked />
+                      <span class="checkmark"></span>
+                      متوفر في المخزون
+                    </label>
+                    <label class="checkbox-label">
+                      <input type="checkbox" id="freeShipping" />
+                      <span class="checkmark"></span>
+                      شحن مجاني
+                    </label>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="productTags" class="form-label"
+                    >الكلمات الدلالية</label
+                  >
+                  <input
+                    type="text"
+                    id="productTags"
+                    class="form-control"
+                    placeholder="أدخل الكلمات الدلالية مفصولة بفواصل"
+                  />
+                  <div class="form-text">مثال: هاتف, ذكي, جديد, 2024</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- أزرار الإرسال -->
+            <div class="form-actions">
+              <button
+                type="button"
+                class="btn btn-outline"
+                onclick="resetForm()"
+              >
+                <i class="fas fa-redo"></i> إعادة تعيين
+              </button>
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-plus"></i> إضافة المنتج
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- المنتجات المضافة حديثاً -->
+        <div class="recent-products" id="recentProducts" style="display: none">
+          <h3>المنتجات المضافة حديثاً</h3>
+          <div class="products-grid" id="recentProductsGrid">
+            <!-- سيتم تحميل المنتجات المضافة حديثاً هنا -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>متجرنا</h3>
+            <p>
+              متجر إلكتروني متكامل يقدم أفضل المنتجات بأفضل الأسعار مع خدمة
+              عملاء متميزة.
+            </p>
+          </div>
+          <div class="footer-section">
+            <h4>روابط سريعة</h4>
+            <ul>
+              <li><a href="index.html">الرئيسية</a></li>
+              <li><a href="products.html">المنتجات</a></li>
+              <li><a href="about.html">من نحن</a></li>
+              <li><a href="contact.html">اتصل بنا</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>خدمة العملاء</h4>
+            <ul>
+              <li><a href="#">الشحن والتوصيل</a></li>
+              <li><a href="#">الإرجاع والاستبدال</a></li>
+              <li><a href="#">الأسئلة الشائعة</a></li>
+              <li><a href="#">سياسة الخصوصية</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>تابعنا</h4>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 متجرنا. جميع الحقوق محفوظة.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/add-product.js"></script>
+    <!-- زر الواتساب العائم -->
+    <div class="floating-whatsapp">
+      <a
+        href="https://wa.me/9660541575334"
+        target="_blank"
+        class="whatsapp-btn"
+      >
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-tooltip">راسلنا على الواتساب</span>
+        <span class="notification-badge"></span>
+      </a>
+    </div>
+
+    <!-- زر العودة للأعلى -->
+    <div class="floating-top">
+      <a href="#" class="top-btn">
+        <i class="fas fa-chevron-up"></i>
+      </a>
+    </div>
+  </body>
+</html>

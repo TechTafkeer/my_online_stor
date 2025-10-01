@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>المنتجات - متجرنا الإلكتروني</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/products.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-logo">
+          <a href="index.html">
+            <i class="fas fa-store"></i>
+            <span>متجرنا</span>
+          </a>
+        </div>
+
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a href="index.html" class="nav-link"
+              ><i class="fas fa-home"></i> الرئيسية</a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="products.html" class="nav-link active"
+              ><i class="fas fa-box"></i> المنتجات</a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="cart.html" class="nav-link"
+              ><i class="fas fa-shopping-cart"></i> عربة التسوق
+              <span class="cart-count">0</span></a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="orders.html" class="nav-link"
+              ><i class="fas fa-receipt"></i> طلباتي</a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="add-product.html" class="nav-link"
+              ><i class="fas fa-plus"></i> إضافة منتج</a
+            >
+          </li>
+          <li class="nav-item" id="auth-section">
+            <a href="login.html" class="nav-link login-btn"
+              ><i class="fas fa-user"></i> تسجيل الدخول</a
+            >
+          </li>
+        </ul>
+
+        <div class="nav-toggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- محتوى صفحة المنتجات -->
+    <section class="products-page">
+      <div class="container">
+        <div class="page-header">
+          <h1 class="page-title">جميع المنتجات</h1>
+          <p>اكتشف مجموعتنا الكاملة من المنتجات المميزة</p>
+        </div>
+
+        <!-- أدوات التصفية والبحث -->
+        <div class="products-tools">
+          <div class="search-box">
+            <input
+              type="text"
+              id="search-input"
+              placeholder="ابحث عن منتج..."
+              class="form-control"
+            />
+            <button class="search-btn"><i class="fas fa-search"></i></button>
+          </div>
+
+          <div class="filter-controls">
+            <select id="category-filter" class="form-control">
+              <option value="">جميع الفئات</option>
+              <option value="إلكترونيات">إلكترونيات</option>
+              <option value="أزياء">أزياء</option>
+              <option value="كتب">كتب</option>
+              <option value="منزلية">منزلية</option>
+            </select>
+
+            <select id="sort-by" class="form-control">
+              <option value="name">ترتيب أبجدي</option>
+              <option value="price-low">السعر: من الأقل للأعلى</option>
+              <option value="price-high">السعر: من الأعلى للأقل</option>
+              <option value="newest">الأحدث أولاً</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- شبكة المنتجات -->
+        <div class="products-grid" id="products-grid">
+          <!-- سيتم تحميل المنتجات ديناميكياً -->
+        </div>
+
+        <!-- التصفح -->
+        <div class="pagination">
+          <button class="btn btn-outline" id="prev-page">السابق</button>
+          <span class="page-info" id="page-info">الصفحة 1 من 5</span>
+          <button class="btn btn-outline" id="next-page">التالي</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>متجرنا</h3>
+            <p>
+              متجر إلكتروني متكامل يقدم أفضل المنتجات بأفضل الأسعار مع خدمة
+              عملاء متميزة.
+            </p>
+          </div>
+          <div class="footer-section">
+            <h4>روابط سريعة</h4>
+            <ul>
+              <li><a href="index.html">الرئيسية</a></li>
+              <li><a href="products.html">المنتجات</a></li>
+              <li><a href="about.html">من نحن</a></li>
+              <li><a href="contact.html">اتصل بنا</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>خدمة العملاء</h4>
+            <ul>
+              <li><a href="#">الشحن والتوصيل</a></li>
+              <li><a href="#">الإرجاع والاستبدال</a></li>
+              <li><a href="#">الأسئلة الشائعة</a></li>
+              <li><a href="#">سياسة الخصوصية</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>تابعنا</h4>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 متجرنا. جميع الحقوق محفوظة.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/products.js"></script>
+    <!-- زر الواتساب العائم -->
+    <div class="floating-whatsapp">
+      <a
+        href="https://wa.me/9660541575334"
+        target="_blank"
+        class="whatsapp-btn"
+      >
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-tooltip">راسلنا على الواتساب</span>
+        <span class="notification-badge"></span>
+      </a>
+    </div>
+
+    <!-- زر العودة للأعلى -->
+    <div class="floating-top">
+      <a href="#" class="top-btn">
+        <i class="fas fa-chevron-up"></i>
+      </a>
+    </div>
+  </body>
+</html>

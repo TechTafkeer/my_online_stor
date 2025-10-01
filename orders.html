@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>طلباتي - متجرنا الإلكتروني</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/orders.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-logo">
+          <a href="index.html">
+            <i class="fas fa-store"></i>
+            <span>متجرنا</span>
+          </a>
+        </div>
+
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a href="index.html" class="nav-link"
+              ><i class="fas fa-home"></i> الرئيسية</a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="products.html" class="nav-link"
+              ><i class="fas fa-box"></i> المنتجات</a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="cart.html" class="nav-link"
+              ><i class="fas fa-shopping-cart"></i> عربة التسوق
+              <span class="cart-count">0</span></a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="orders.html" class="nav-link active"
+              ><i class="fas fa-receipt"></i> طلباتي</a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="add-product.html" class="nav-link"
+              ><i class="fas fa-plus"></i> إضافة منتج</a
+            >
+          </li>
+          <li class="nav-item" id="auth-section">
+            <a href="login.html" class="nav-link login-btn"
+              ><i class="fas fa-user"></i> تسجيل الدخول</a
+            >
+          </li>
+        </ul>
+
+        <div class="nav-toggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- محتوى صفحة الطلبات -->
+    <section class="orders-page">
+      <div class="container">
+        <div class="page-header">
+          <h1 class="page-title">طلباتي</h1>
+          <p>تابع حالة طلباتك السابقة</p>
+        </div>
+
+        <!-- فلاتر الطلبات -->
+        <div class="orders-filters">
+          <div class="filter-tabs">
+            <button class="filter-tab active" data-filter="all">
+              جميع الطلبات
+            </button>
+            <button class="filter-tab" data-filter="قيد المعالجة">
+              قيد المعالجة
+            </button>
+            <button class="filter-tab" data-filter="قيد الشحن">
+              قيد الشحن
+            </button>
+            <button class="filter-tab" data-filter="مكتمل">مكتمل</button>
+            <button class="filter-tab" data-filter="ملغي">ملغي</button>
+          </div>
+        </div>
+
+        <!-- قائمة الطلبات -->
+        <div class="orders-list" id="orders-list">
+          <!-- سيتم تحميل الطلبات ديناميكياً -->
+        </div>
+
+        <!-- حالة عدم وجود طلبات -->
+        <div class="no-orders" id="no-orders" style="display: none">
+          <div class="no-orders-content">
+            <i class="fas fa-receipt"></i>
+            <h3>لا توجد طلبات</h3>
+            <p>لم تقم بإجراء أي طلبات حتى الآن.</p>
+            <a href="products.html" class="btn btn-primary">تسوق الآن</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>متجرنا</h3>
+            <p>
+              متجر إلكتروني متكامل يقدم أفضل المنتجات بأفضل الأسعار مع خدمة
+              عملاء متميزة.
+            </p>
+          </div>
+          <div class="footer-section">
+            <h4>روابط سريعة</h4>
+            <ul>
+              <li><a href="index.html">الرئيسية</a></li>
+              <li><a href="products.html">المنتجات</a></li>
+              <li><a href="about.html">من نحن</a></li>
+              <li><a href="contact.html">اتصل بنا</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>خدمة العملاء</h4>
+            <ul>
+              <li><a href="#">الشحن والتوصيل</a></li>
+              <li><a href="#">الإرجاع والاستبدال</a></li>
+              <li><a href="#">الأسئلة الشائعة</a></li>
+              <li><a href="#">سياسة الخصوصية</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>تابعنا</h4>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 متجرنا. جميع الحقوق محفوظة.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/orders.js"></script>
+    <!-- زر الواتساب العائم -->
+    <div class="floating-whatsapp">
+      <a
+        href="https://wa.me/9660541575334"
+        target="_blank"
+        class="whatsapp-btn"
+      >
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-tooltip">راسلنا على الواتساب</span>
+        <span class="notification-badge"></span>
+      </a>
+    </div>
+
+    <!-- زر العودة للأعلى -->
+    <div class="floating-top">
+      <a href="#" class="top-btn">
+        <i class="fas fa-chevron-up"></i>
+      </a>
+    </div>
+  </body>
+</html>

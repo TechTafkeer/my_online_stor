@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تسجيل الدخول - متجرنا الإلكتروني</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/login.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-logo">
+          <a href="index.html">
+            <i class="fas fa-store"></i>
+            <span>متجرنا</span>
+          </a>
+        </div>
+
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a href="index.html" class="nav-link"
+              ><i class="fas fa-home"></i> الرئيسية</a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="products.html" class="nav-link"
+              ><i class="fas fa-box"></i> المنتجات</a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="cart.html" class="nav-link"
+              ><i class="fas fa-shopping-cart"></i> عربة التسوق
+              <span class="cart-count">0</span></a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="orders.html" class="nav-link"
+              ><i class="fas fa-receipt"></i> طلباتي</a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="add-product.html" class="nav-link"
+              ><i class="fas fa-plus"></i> إضافة منتج</a
+            >
+          </li>
+          <li class="nav-item" id="auth-section">
+            <a href="login.html" class="nav-link active"
+              ><i class="fas fa-user"></i> تسجيل الدخول</a
+            >
+          </li>
+        </ul>
+
+        <div class="nav-toggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- محتوى صفحة التسجيل/تسجيل الدخول -->
+    <section class="auth-page">
+      <div class="container">
+        <div class="auth-container">
+          <!-- قسم النموذج -->
+          <div class="auth-form-section">
+            <div class="auth-tabs">
+              <button class="auth-tab active" data-tab="login">
+                تسجيل الدخول
+              </button>
+              <button class="auth-tab" data-tab="register">إنشاء حساب</button>
+            </div>
+
+            <!-- نموذج تسجيل الدخول -->
+            <div class="auth-form active" id="loginForm">
+              <div class="form-header">
+                <h2>مرحباً بعودتك!</h2>
+                <p>سجل دخولك للوصول إلى حسابك</p>
+              </div>
+
+              <form id="loginFormElement">
+                <div class="form-group">
+                  <label for="loginEmail" class="form-label"
+                    >البريد الإلكتروني *</label
+                  >
+                  <input
+                    type="email"
+                    id="loginEmail"
+                    class="form-control"
+                    required
+                    placeholder="أدخل بريدك الإلكتروني"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="loginPassword" class="form-label"
+                    >كلمة المرور *</label
+                  >
+                  <div class="password-input">
+                    <input
+                      type="password"
+                      id="loginPassword"
+                      class="form-control"
+                      required
+                      placeholder="أدخل كلمة المرور"
+                    />
+                    <button
+                      type="button"
+                      class="toggle-password"
+                      id="toggleLoginPassword"
+                    >
+                      <i class="far fa-eye"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="form-options">
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="rememberMe" />
+                    <span class="checkmark"></span>
+                    تذكرني
+                  </label>
+                  <a href="#" class="forgot-password">نسيت كلمة المرور؟</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                  <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                </button>
+              </form>
+
+              <div class="auth-divider">
+                <span>أو سجل الدخول باستخدام</span>
+              </div>
+
+              <div class="social-auth">
+                <button class="btn-social btn-google">
+                  <i class="fab fa-google"></i>
+                  Google
+                </button>
+                <button class="btn-social btn-facebook">
+                  <i class="fab fa-facebook-f"></i>
+                  Facebook
+                </button>
+              </div>
+            </div>
+
+            <!-- نموذج إنشاء حساب -->
+            <div class="auth-form" id="registerForm">
+              <div class="form-header">
+                <h2>انضم إلينا!</h2>
+                <p>أنشئ حسابك الجديد في دقائق</p>
+              </div>
+
+              <form id="registerFormElement">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="firstName" class="form-label"
+                      >الاسم الأول *</label
+                    >
+                    <input
+                      type="text"
+                      id="firstName"
+                      class="form-control"
+                      required
+                      placeholder="أدخل الاسم الأول"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="lastName" class="form-label"
+                      >اسم العائلة *</label
+                    >
+                    <input
+                      type="text"
+                      id="lastName"
+                      class="form-control"
+                      required
+                      placeholder="أدخل اسم العائلة"
+                    />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="registerEmail" class="form-label"
+                    >البريد الإلكتروني *</label
+                  >
+                  <input
+                    type="email"
+                    id="registerEmail"
+                    class="form-control"
+                    required
+                    placeholder="أدخل بريدك الإلكتروني"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="registerPassword" class="form-label"
+                    >كلمة المرور *</label
+                  >
+                  <div class="password-input">
+                    <input
+                      type="password"
+                      id="registerPassword"
+                      class="form-control"
+                      required
+                      placeholder="أنشئ كلمة مرور قوية"
+                    />
+                    <button
+                      type="button"
+                      class="toggle-password"
+                      id="toggleRegisterPassword"
+                    >
+                      <i class="far fa-eye"></i>
+                    </button>
+                  </div>
+                  <div class="password-strength">
+                    <div class="strength-bar">
+                      <div class="strength-fill" id="passwordStrength"></div>
+                    </div>
+                    <span class="strength-text" id="passwordStrengthText"
+                      >قوة كلمة المرور</span
+                    >
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="confirmPassword" class="form-label"
+                    >تأكيد كلمة المرور *</label
+                  >
+                  <div class="password-input">
+                    <input
+                      type="password"
+                      id="confirmPassword"
+                      class="form-control"
+                      required
+                      placeholder="أعد إدخال كلمة المرور"
+                    />
+                    <button
+                      type="button"
+                      class="toggle-password"
+                      id="toggleConfirmPassword"
+                    >
+                      <i class="far fa-eye"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="phone" class="form-label">رقم الهاتف</label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    class="form-control"
+                    placeholder="أدخل رقم هاتفك"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="agreeTerms" required />
+                    <span class="checkmark"></span>
+                    أوافق على <a href="#">شروط الاستخدام</a> و
+                    <a href="#">سياسة الخصوصية</a>
+                  </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                  <i class="fas fa-user-plus"></i> إنشاء حساب
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- قسم المعلومات -->
+          <div class="auth-info-section">
+            <div class="auth-info-content">
+              <h2>انضم إلى مجتمعنا</h2>
+              <p>استمتع بتجربة تسوق فريدة مع مزايا حصرية لأعضاء متجرنا</p>
+
+              <div class="auth-features">
+                <div class="auth-feature">
+                  <i class="fas fa-shipping-fast"></i>
+                  <div>
+                    <h4>شحن مجاني</h4>
+                    <p>لطلبات فوق 200 ريال</p>
+                  </div>
+                </div>
+                <div class="auth-feature">
+                  <i class="fas fa-gift"></i>
+                  <div>
+                    <h4>عروض حصرية</h4>
+                    <p>خصومات وعروض خاصة للأعضاء</p>
+                  </div>
+                </div>
+                <div class="auth-feature">
+                  <i class="fas fa-history"></i>
+                  <div>
+                    <h4>تتبع الطلبات</h4>
+                    <p>تابع طلباتك بسهولة</p>
+                  </div>
+                </div>
+                <div class="auth-feature">
+                  <i class="fas fa-heart"></i>
+                  <div>
+                    <h4>قائمة المفضلة</h4>
+                    <p>احفظ منتجاتك المفضلة</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="auth-stats">
+                <div class="stat">
+                  <h3>50,000+</h3>
+                  <p>عميل سعيد</p>
+                </div>
+                <div class="stat">
+                  <h3>10,000+</h3>
+                  <p>منتج متنوع</p>
+                </div>
+                <div class="stat">
+                  <h3>98%</h3>
+                  <p>تقييم إيجابي</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>متجرنا</h3>
+            <p>
+              متجر إلكتروني متكامل يقدم أفضل المنتجات بأفضل الأسعار مع خدمة
+              عملاء متميزة.
+            </p>
+          </div>
+          <div class="footer-section">
+            <h4>روابط سريعة</h4>
+            <ul>
+              <li><a href="index.html">الرئيسية</a></li>
+              <li><a href="products.html">المنتجات</a></li>
+              <li><a href="about.html">من نحن</a></li>
+              <li><a href="contact.html">اتصل بنا</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>خدمة العملاء</h4>
+            <ul>
+              <li><a href="#">الشحن والتوصيل</a></li>
+              <li><a href="#">الإرجاع والاستبدال</a></li>
+              <li><a href="#">الأسئلة الشائعة</a></li>
+              <li><a href="#">سياسة الخصوصية</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>تابعنا</h4>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 متجرنا. جميع الحقوق محفوظة.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <!-- زر الواتساب العائم -->
+    <div class="floating-whatsapp">
+      <a
+        href="https://wa.me/9660541575334"
+        target="_blank"
+        class="whatsapp-btn"
+      >
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-tooltip">راسلنا على الواتساب</span>
+        <span class="notification-badge"></span>
+      </a>
+    </div>
+
+    <!-- زر العودة للأعلى -->
+    <div class="floating-top">
+      <a href="#" class="top-btn">
+        <i class="fas fa-chevron-up"></i>
+      </a>
+    </div>
+  </body>
+</html>
