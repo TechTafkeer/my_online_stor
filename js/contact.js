@@ -1,3 +1,4 @@
+// js/contact.js
 // إدارة صفحة الاتصال
 document.addEventListener("DOMContentLoaded", function () {
   initContactPage();

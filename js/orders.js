@@ -1,3 +1,4 @@
+// js/orders.js
 // إدارة الطلبات
 document.addEventListener("DOMContentLoaded", function () {
   initOrdersPage();

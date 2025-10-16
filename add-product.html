@@ -49,6 +49,11 @@
               ><i class="fas fa-plus"></i> إضافة منتج</a
             >
           </li>
+          <li class="nav-item">
+            <a href="about.html" class="nav-link"
+              ><i class="fas fa-users"></i> من نحن</a
+            >
+          </li>
           <li class="nav-item" id="auth-section">
             <a href="login.html" class="nav-link login-btn"
               ><i class="fas fa-user"></i> تسجيل الدخول</a
@@ -118,6 +123,7 @@
                     <option value="منزلية">منزلية</option>
                     <option value="رياضية">رياضية</option>
                     <option value="كتب">كتب</option>
+                    <option value="سيارات">سيارات</option>
                     <option value="أخرى">أخرى</option>
                   </select>
                 </div>
@@ -142,7 +148,7 @@
 
                 <div class="form-group">
                   <label for="productImage" class="form-label"
-                    >صورة المنتج</label
+                    >صورة المنتج الرئيسية *</label
                   >
                   <div class="image-upload">
                     <div class="upload-placeholder" id="uploadPlaceholder">
@@ -156,6 +162,7 @@
                       accept="image/*"
                       class="file-input"
                       onchange="previewImage(this)"
+                      required
                     />
                     <div
                       class="image-preview"
@@ -170,90 +177,6 @@
                       >
                         <i class="fas fa-times"></i>
                       </button>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="form-group">
-                  <label for="productIcon" class="form-label"
-                    >أيقونة المنتج *</label
-                  >
-                  <div class="icon-selector">
-                    <div class="icon-options">
-                      <div
-                        class="icon-option"
-                        data-icon="📱"
-                        onclick="selectIcon('📱')"
-                      >
-                        <span>📱</span>
-                      </div>
-                      <div
-                        class="icon-option"
-                        data-icon="🎧"
-                        onclick="selectIcon('🎧')"
-                      >
-                        <span>🎧</span>
-                      </div>
-                      <div
-                        class="icon-option"
-                        data-icon="⌚"
-                        onclick="selectIcon('⌚')"
-                      >
-                        <span>⌚</span>
-                      </div>
-                      <div
-                        class="icon-option"
-                        data-icon="💻"
-                        onclick="selectIcon('💻')"
-                      >
-                        <span>💻</span>
-                      </div>
-                      <div
-                        class="icon-option"
-                        data-icon="🖥️"
-                        onclick="selectIcon('🖥️')"
-                      >
-                        <span>🖥️</span>
-                      </div>
-                      <div
-                        class="icon-option"
-                        data-icon="🎮"
-                        onclick="selectIcon('🎮')"
-                      >
-                        <span>🎮</span>
-                      </div>
-                      <div
-                        class="icon-option"
-                        data-icon="👕"
-                        onclick="selectIcon('👕')"
-                      >
-                        <span>👕</span>
-                      </div>
-                      <div
-                        class="icon-option"
-                        data-icon="👖"
-                        onclick="selectIcon('👖')"
-                      >
-                        <span>👖</span>
-                      </div>
-                      <div
-                        class="icon-option"
-                        data-icon="👟"
-                        onclick="selectIcon('👟')"
-                      >
-                        <span>👟</span>
-                      </div>
-                      <div
-                        class="icon-option"
-                        data-icon="🛍️"
-                        onclick="selectIcon('🛍️')"
-                      >
-                        <span>🛍️</span>
-                      </div>
-                    </div>
-                    <input type="hidden" id="productIcon" required />
-                    <div class="selected-icon" id="selectedIcon">
-                      <span>لم يتم اختيار أيقونة</span>
                     </div>
                   </div>
                 </div>
@@ -390,7 +313,7 @@
           </div>
         </div>
         <div class="footer-bottom">
-          <p>&copy; 2024 متجرنا. جميع الحقوق محفوظة.</p>
+          <p>&copy; 2025 متجرنا. جميع الحقوق محفوظة.</p>
         </div>
       </div>
     </footer>
@@ -398,6 +321,7 @@
     <script src="js/main.js"></script>
     <script src="js/products.js"></script>
     <script src="js/add-product.js"></script>
+
     <!-- زر الواتساب العائم -->
     <div class="floating-whatsapp">
       <a

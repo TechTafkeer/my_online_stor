@@ -1,3 +1,4 @@
+// js/products.js
 // إدارة المنتجات
 document.addEventListener("DOMContentLoaded", function () {
   initProductsPage();

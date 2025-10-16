@@ -72,8 +72,8 @@ function validateForm() {
   const description = document
     .getElementById("productDescription")
     .value.trim();
-  const icon = document.getElementById("productIcon").value;
   const stock = document.getElementById("productStock").value;
+  const imageInput = document.getElementById("productImage");
 
   if (!name) {
     showAlert("يرجى إدخال اسم المنتج", "error");
@@ -95,19 +95,27 @@ function validateForm() {
     return false;
   }
 
-  if (!icon) {
-    showAlert("يرجى اختيار أيقونة للمنتج", "error");
+  if (!stock || stock < 0) {
+    showAlert("يرجى إدخال كمية صحيحة للمنتج", "error");
     return false;
   }
 
-  if (!stock || stock < 0) {
-    showAlert("يرجى إدخال كمية صحيحة للمنتج", "error");
+  // التحقق من وجود صورة
+  if (!imageInput.files || imageInput.files.length === 0) {
+    showAlert("يرجى رفع صورة للمنتج", "error");
+    return false;
+  }
+
+  // التحقق من حجم الصورة
+  if (imageInput.files[0].size > 5 * 1024 * 1024) {
+    showAlert("حجم الصورة كبير جداً. الحد الأقصى هو 5MB", "error");
     return false;
   }
 
   return true;
 }
 
+// إنشاء كائن المنتج
 // إنشاء كائن المنتج
 function createProductObject() {
   const name = document.getElementById("productName").value.trim();
@@ -116,7 +124,6 @@ function createProductObject() {
   const description = document
     .getElementById("productDescription")
     .value.trim();
-  const icon = document.getElementById("productIcon").value;
   const stock = parseInt(document.getElementById("productStock").value);
   const sku =
     document.getElementById("productSku").value.trim() || `SKU-${Date.now()}`;
@@ -129,13 +136,31 @@ function createProductObject() {
     .map((tag) => tag.trim())
     .filter((tag) => tag);
 
+  // الحصول على الصورة المرفوعة
+  const imageInput = document.getElementById("productImage");
+  let imageUrl = "📦"; // أيقونة افتراضية
+
+  if (imageInput.files && imageInput.files[0]) {
+    // في تطبيق حقيقي، هنا ستقوم برفع الصورة إلى السيرفر
+    // لكن للتطوير المحلي، سنستخدم الصورة كـ Data URL
+    const file = imageInput.files[0];
+    imageUrl = URL.createObjectURL(file); // إنشاء رابط مؤقت للصورة
+  }
+
   return {
     id: generateId(),
     name: name,
     price: price,
     description: description,
     category: category,
-    image: icon,
+    image: imageUrl, // استخدام الصورة المرفوعة بدلاً من الأيقونة
+    imageFile: imageInput.files[0]
+      ? {
+          name: imageInput.files[0].name,
+          size: imageInput.files[0].size,
+          type: imageInput.files[0].type,
+        }
+      : null,
     stock: stock,
     sku: sku,
     featured: featured,
@@ -143,8 +168,9 @@ function createProductObject() {
     freeShipping: freeShipping,
     tags: tags,
     createdAt: new Date().toLocaleString("ar-SA"),
-    rating: 0,
+    rating: Math.random() * 2 + 3, // تقييم عشوائي بين 3-5
     reviews: [],
+    sales: Math.floor(Math.random() * 100), // مبيعات عشوائية
   };
 }
 
@@ -170,14 +196,11 @@ function saveProduct(product) {
 // إعادة تعيين النموذج
 function resetForm() {
   document.getElementById("productForm").reset();
-  document.getElementById("selectedIcon").innerHTML =
-    "<span>لم يتم اختيار أيقونة</span>";
   removeImage();
 
-  // إعادة تعيين الأيقونات المحددة
-  document.querySelectorAll(".icon-option").forEach((option) => {
-    option.classList.remove("selected");
-  });
+  // إعادة تعيين أي عناصر أخرى إذا لزم الأمر
+  const recentProductsSection = document.getElementById("recentProducts");
+  recentProductsSection.style.display = "none";
 }
 
 // معاينة الصورة
@@ -308,4 +331,77 @@ function editProduct(productId) {
 // إنشاء معرف فريد للمنتج
 function generateId() {
   return "prod_" + Date.now() + "_" + Math.random().toString(36).substr(2, 9);
+}
+// تحميل المنتجات المضافة حديثاً - نسخة محدثة
+function loadRecentProducts() {
+  const recentProducts =
+    JSON.parse(localStorage.getItem("recentProducts")) || [];
+  const recentProductsSection = document.getElementById("recentProducts");
+  const recentProductsGrid = document.getElementById("recentProductsGrid");
+
+  if (recentProducts.length === 0) {
+    recentProductsSection.style.display = "none";
+    return;
+  }
+
+  recentProductsSection.style.display = "block";
+
+  recentProductsGrid.innerHTML = recentProducts
+    .map(
+      (product) => `
+            <div class="product-card fade-in">
+                ${
+                  product.featured
+                    ? '<span class="product-badge">مميز</span>'
+                    : ""
+                }
+                <div class="product-image">
+                    ${
+                      product.image.startsWith("blob:")
+                        ? `<img src="${product.image}" alt="${product.name}" style="width:100%;height:100%;object-fit:cover;border-radius:8px;">`
+                        : `<span style="font-size:3rem;">${product.image}</span>`
+                    }
+                </div>
+                <div class="product-content">
+                    <h3 class="product-title">${product.name}</h3>
+                    <p class="product-description">${product.description}</p>
+                    <div class="product-meta">
+                        <span class="product-category">${
+                          product.category
+                        }</span>
+                        <span class="product-stock ${
+                          product.stock < 5 ? "low" : ""
+                        }">${product.stock} متوفر</span>
+                    </div>
+                    <div class="product-price">${formatPrice(
+                      product.price
+                    )}</div>
+                    <div class="product-actions">
+                        <button class="btn btn-sm btn-outline" onclick="editProduct('${
+                          product.id
+                        }')">
+                            <i class="fas fa-edit"></i> تعديل
+                        </button>
+                        <button class="btn btn-sm btn-primary" onclick="addToCartFromRecent('${
+                          product.id
+                        }')">
+                            <i class="fas fa-cart-plus"></i> اضافة للسلة
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `
+    )
+    .join("");
+}
+
+// إضافة إلى السلة من المنتجات الحديثة
+function addToCartFromRecent(productId) {
+  const recentProducts =
+    JSON.parse(localStorage.getItem("recentProducts")) || [];
+  const product = recentProducts.find((p) => p.id === productId);
+
+  if (product) {
+    addToCart(product, 1);
+  }
 }
